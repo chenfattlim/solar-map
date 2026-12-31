@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案場評估計算機｜屋頂光電潛力地圖</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f8f7;color:#1f2a2e;
+ font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:28em;padding:24px;text-align:center}
+.ramp{display:inline-grid;grid-template-columns:repeat(5,10px);gap:4px;height:28px;margin-bottom:20px}
+.ramp b{display:block;border-radius:2px;animation:p 1.4s ease-in-out infinite}
+.ramp b:nth-child(2){animation-delay:.12s}.ramp b:nth-child(3){animation-delay:.24s}
+.ramp b:nth-child(4){animation-delay:.36s}.ramp b:nth-child(5){animation-delay:.48s}
+@keyframes p{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.ramp b{animation:none}}
+h1{font-size:20px;font-weight:600;margin:0 0 8px}
+p{color:#56646a;line-height:1.7;margin:0}
+a{color:#1f2a2e}
+#wait{opacity:0;transition:opacity .3s}#wait.on{opacity:1}
+</style></head>
+<body><main id="wait" aria-live="polite">
+<div class="ramp" aria-hidden="true"><b style="background:#fbe7b5"></b><b style="background:#f5c46a"></b><b style="background:#e99a2c"></b><b style="background:#c06a12"></b><b style="background:#7e4208"></b></div>
+<h1>正在開啟案場評估計算機</h1>
+<p>計算伺服器閒置時會休眠，第一次開啟約需 30–60 秒，好了會自動跳轉。</p>
+<p style="margin-top:14px"><a href="../map/">先回潛力地圖</a></p>
+</main>
+<script>
+(function(){
+ var R='https://solar-site-report.onrender.com',done=false;
+ function go(){if(done)return;done=true;location.replace(R+'/calculator'+location.search+location.hash);}
+ setTimeout(function(){document.getElementById('wait').classList.add('on');},1200);   // 伺服器醒著就直接跳，不閃畫面
+ setTimeout(go,90000);
+ fetch(R+'/healthz',{mode:'no-cors',cache:'no-store'}).then(go,go);
+})();
+</script>
+</body></html>
